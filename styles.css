@@ -1,0 +1,48 @@
+/* Smooth scrolling for the "Order Online" button to jump to the menu */
+html, body {
+    scroll-behavior: smooth;
+}
+
+/* Main hero banner styling */
+.hero-section {
+    background: #f8f9fa; /* Light gray background fallback */
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card hover animation effect */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* Lift and shadow effect when hovering over a food item */
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Image standardization - ensures all food pictures are the same height */
+.product-card img {
+    height: 200px;
+    object-fit: cover;
+}
+
+/* Price badge styling */
+.price-badge {
+    background-color: #ffc107; /* Warning yellow */
+    color: #000;
+    font-weight: bold;
+    border-radius: 50px;
+    padding: 5px 15px;
+}
+
+/* Flexbox fix to keep Add to Cart buttons aligned at the bottom even if text lengths differ */
+.card-body {
+    display: flex;
+    flex-direction: column;
+}

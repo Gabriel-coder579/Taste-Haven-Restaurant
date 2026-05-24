@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Taste Haven</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .payment-container {
+            max-width: 500px;
+            margin: 50px auto;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-danger">
+        <div class="container-fluid justify-content-center">
+            <span class="navbar-brand mb-0 h1">Secure Checkout</span>
+        </div>
+    </nav>
+
+    <div class="container payment-container">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <h5 class="text-muted">Total Amount Due</h5>
+                    <h2 id="display-total" class="text-danger fw-bold">$0.00</h2>
+                    <p class="badge bg-dark">Delivering to Table: <span id="display-table"></span></p>
+                </div>
+                
+                <form id="paymentForm">
+                    <div class="mb-3">
+                        <label class="form-label">Name on Card</label>
+                        <input type="text" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Card Number</label>
+                        <input type="text" class="form-control" placeholder="0000 0000 0000 0000" maxlength="19" required>
+                    </div>
+                    <div class="row mb-4">
+                        <div class="col-6">
+                            <label class="form-label">Expiry Date</label>
+                            <input type="text" class="form-control" placeholder="MM/YY" maxlength="5" required>
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">CVV</label>
+                            <input type="text" class="form-control" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-success w-100 btn-lg" id="payBtn">
+                        Confirm Payment
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary w-100 mt-2" onclick="cancelPayment()">
+                        Cancel & Return to Menu
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Retrieve the saved order data from script.js
+        const orderDataRaw = localStorage.getItem('pendingOrder');
+        
+        // If there's no data, kick them back to the home page
+        if(!orderDataRaw) {
+            alert("No pending order found. Returning to menu.");
+            window.location.href = 'index.html';
+        }
+
+        // Parse the JSON data
+        const orderData = JSON.parse(orderDataRaw);
+
+        // 2. Display the correct amounts in the UI
+        document.getElementById('display-total').innerText = '$' + orderData.total;
+        document.getElementById('display-table').innerText = orderData.table;
+
+        // 3. Handle the form submission (Simulated Payment)
+        document.getElementById('paymentForm').addEventListener('submit', async function(e) {
+            e.preventDefault(); // Prevent page refresh
+            
+            const btn = document.getElementById('payBtn');
+            btn.innerText = 'Processing Payment...';
+            btn.disabled = true;
+
+            try {
+                // Send the actual order to the Flask backend
+                const response = await fetch('/api/orders', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(orderData) // Send items, total, and table number
+                });
+
+                if (response.ok) {
+                    alert("Payment Successful! The kitchen has received your order.");
+                    localStorage.removeItem('pendingOrder'); // Clear memory
+                    window.location.href = 'index.html'; // Go back to homepage
+                }
+            } catch (err) {
+                alert("Server error processing order. Please check if backend is running.");
+                btn.innerText = 'Confirm Payment';
+                btn.disabled = false;
+            }
+        });
+
+        // 4. Cancel button logic
+        function cancelPayment() {
+            localStorage.removeItem('pendingOrder');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

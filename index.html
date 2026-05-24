@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste Haven</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-danger sticky-top">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">🍽️ Taste Haven</span>
+            <div>
+                <a href="admin.html" class="btn btn-outline-light me-2 btn-sm border-0">Staff Login</a>
+                <button class="btn btn-outline-light me-2" data-bs-toggle="modal" data-bs-target="#bookingModal">
+                    Book a Table 
+                </button>
+                <button class="btn btn-light" data-bs-toggle="modal" data-bs-target="#cartModal" onclick="showCart()">
+                    🛒 Cart <span id="cart-count" class="badge bg-dark">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center py-5 bg-dark text-white">
+        <div class="container">
+            <h1 class="display-1 fw-bold">Taste Haven</h1>
+            <p class="lead">Experience the art of flavor, delivered to your doorstep.</p>
+            <a href="#menu" class="btn btn-danger btn-lg">Order Online</a>
+        </div>
+    </header>
+
+    <main class="container my-5" id="menu">
+        <h2 class="text-center mb-4">Our Delicious Menu</h2>
+        <div class="row g-4 justify-content-center" id="product-list">
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="burger1.jpeg" class="card-img-top" alt="Burger">
+                    <div class="card-body">
+                        <h5 class="product-name">Master Burger</h5>
+                        <p class="text-muted small">Juicy beef patty with secret sauce.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$12.99</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="fries.jpg" class="card-img-top" alt="Fries">
+                    <div class="card-body">
+                        <h5 class="product-name">Crispy Fries</h5>
+                        <p class="text-muted small">Golden fries, seasoned to perfection.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$3.99</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="pizza1.jpg" class="card-img-top" alt="Pizza">
+                    <div class="card-body">
+                        <h5 class="product-name">Margherita Pizza</h5>
+                        <p class="text-muted small">Stone-baked with fresh tomatoes and basil.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$11.50</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="pasta.jpg" class="card-img-top" alt="Pasta">
+                    <div class="card-body">
+                        <h5 class="product-name">Pasta Primavera</h5>
+                        <p class="text-muted small">Fresh vegetables tossed in a light sauce.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$10.99</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="steak.jpg" class="card-img-top" alt="Steak">
+                    <div class="card-body">
+                        <h5 class="product-name">Grilled Steak</h5>
+                        <p class="text-muted small">Cooked to order with garlic butter.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$18.99</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="chicken.jpg" class="card-img-top" alt="Chicken">
+                    <div class="card-body">
+                        <h5 class="product-name">Roasted Chicken</h5>
+                        <p class="text-muted small">Herb-roasted with crispy skin.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$14.99</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="salad.jpg" class="card-img-top" alt="Salad">
+                    <div class="card-body">
+                        <h5 class="product-name">Fresh Garden Salad</h5>
+                        <p class="text-muted small">Crisp greens with house vinaigrette.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$6.99</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-4 col-lg-3">
+                <div class="card product-card h-100">
+                    <img src="cake.jpg" class="card-img-top" alt="Cake">
+                    <div class="card-body">
+                        <h5 class="product-name">Chocolate Cake</h5>
+                        <p class="text-muted small">Decadent layered chocolate delight.</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="price-badge h5 text-danger">$5.50</span>
+                            <button class="btn btn-danger btn-sm add-to-cart">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+    </main>
+
+    <div class="modal fade" id="bookingModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Make a Reservation</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="bookingForm">
+                        <input type="text" id="bookingName" class="form-control mb-3" placeholder="Your name" required>
+                        <input type="datetime-local" id="bookingDateTime" class="form-control mb-3" required>
+                        <input type="number" id="bookingGuests" class="form-control mb-3" placeholder="Number of guests" required>
+                        <button type="button" onclick="confirmBooking()" class="btn btn-danger w-100">Confirm Booking</button>
+                    </form>
+                </div> 
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title">Your Order Summary</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <ul id="cart-items-list" class="list-group mb-3"></ul>
+                    
+                    <div class="border-top pt-2">
+                        <div class="d-flex justify-content-between"><span>Subtotal:</span> <span id="cart-subtotal">$0.00</span></div>
+                        <div class="d-flex justify-content-between text-muted"><span>Tax (15%):</span> <span id="cart-tax">$0.00</span></div>
+                        <div class="d-flex justify-content-between fw-bold h5 mb-3"><span>Total:</span> <span id="cart-total">$0.00</span></div>
+                        
+                        <div class="mb-3">
+                            <label for="tableNumber" class="form-label text-muted small mb-1">Dine-in Table Number</label>
+                            <input type="number" class="form-control" id="tableNumber" placeholder="e.g., 12" required min="1">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger w-100" onclick="proceedToPayment()">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script> 
+</body>
+</html>
